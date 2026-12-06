@@ -27,7 +27,9 @@ interface WsEnvelope<TType, TPayload> { type: TType; id: string; ts: string; pay
 | `machine:<id>` | `MACHINE_*`, `ANDON_ALERT_*`, `JOB_STATUS_CHANGED` của máy đó |
 | `jobs` | `JOB_STATUS_CHANGED`, `SYNC_COMPLETED` |
 
-## Các cơ chế phía client (`apps/web/src/realtime/`)
+## Các cơ chế phía client (`packages/realtime`)
+
+Client nằm trong package `@factory-pulse/realtime` (TS thuần, không phụ thuộc Vue hay DOM), dùng chung cho web và app mobile. Web dùng `WebSocket` của trình duyệt; mobile bọc `uni.connectSocket` (SocketTask) thành cùng interface `WebSocketLike` (`apps/mobile/src/realtime/uni-socket.ts`). Bản demo dùng `DemoSocket` (export `@factory-pulse/realtime/demo`) nói chuyện thẳng với mock-server chạy trong trang.
 
 ### 1. Một kết nối cho cả app
 

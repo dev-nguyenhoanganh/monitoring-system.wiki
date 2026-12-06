@@ -19,7 +19,7 @@ corepack enable
 pnpm install
 ```
 
-`pnpm install` cài dependency cho cả workspace (`packages/contracts`, `mock-server`, `apps/web`).
+`pnpm install` cài dependency cho cả workspace (`packages/contracts`, `packages/realtime`, `mock-server`, `apps/web`, `apps/mobile`).
 
 ## Chạy
 
@@ -29,6 +29,8 @@ pnpm install
 | `pnpm dev:chaos` | Như trên, mock bật chaos mode và token chỉ sống 60 giây | Thử khả năng chịu lỗi (xem [03 – Vận hành](Guide-03-Van-hanh#chaos-mode)) |
 | `pnpm mock` / `pnpm mock:chaos` | Chỉ mock server | Gọi API bằng curl/Postman |
 | `pnpm web` | Chỉ web | Mock đã chạy ở terminal khác |
+| `pnpm mobile` | App mobile (H5) `:5175` | Mock đã chạy ở terminal khác; xem [04 – App mobile](Guide-04-App-mobile-Operator) |
+| `pnpm mobile:demo` | App mobile với mock chạy trong trang | Xem nhanh app Operator, không cần mock server |
 
 Sau khi `pnpm dev` báo `Local: http://localhost:5173/`, mở địa chỉ đó trên trình duyệt.
 
@@ -68,4 +70,4 @@ Mock server giữ dữ liệu trong bộ nhớ, sinh từ seed cố định (`SE
 
 ---
 
-> Nguồn: [`docs/guide/01-cai-dat-va-chay.md`](https://github.com/dev-nguyenhoanganh/monitoring-system/blob/main/docs/guide/01-cai-dat-va-chay.md) trong repo (bản tại commit `f3385db`). Khi tài liệu trong repo thay đổi, cập nhật lại trang này.
+> Nguồn: [`docs/guide/01-cai-dat-va-chay.md`](https://github.com/dev-nguyenhoanganh/monitoring-system/blob/main/docs/guide/01-cai-dat-va-chay.md) trong repo (bản tại commit `07fbbe2`). Khi tài liệu trong repo thay đổi, cập nhật lại trang này.

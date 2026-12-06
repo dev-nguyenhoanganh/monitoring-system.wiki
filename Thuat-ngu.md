@@ -35,3 +35,8 @@
 | **Supply chain attack** | Tấn công qua dependency hoặc action bên thứ ba | Ghim action theo SHA |
 | **Prompt injection** | Nội dung đầu vào chứa chỉ dẫn để điều khiển LLM | Prompt review coi nội dung PR là dữ liệu không tin cậy |
 | **Structured output** | LLM trả kết quả theo JSON schema | Verdict của Claude PR Review |
+| **Transactional outbox** | Ghi thay đổi và "việc cần gửi" trong cùng một transaction, worker gửi sau | Mọi thao tác Job trên app mobile ghi vào `sync_queue` trước khi gửi `/sync/events` |
+| **Offline-first** | App coi mất mạng là trạng thái bình thường, thao tác vẫn được ghi local | App mobile cho Operator (FR-08) |
+| **UniApp** | Framework viết một lần (Vue) chạy H5, Android, iOS | `apps/mobile` |
+| **Conditional compilation** | Khối code chỉ giữ lại cho một nền tảng (`#ifdef APP-PLUS`) | Rung, SQLite, camera chỉ có trên App |
+| **Keyboard wedge** | Máy quét cứng "gõ" mã vào ô đang focus rồi gửi Enter | Màn Quét mã luôn giữ focus ô nhập |

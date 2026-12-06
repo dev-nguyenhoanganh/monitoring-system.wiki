@@ -5,6 +5,7 @@
 - [01 – Cài đặt và chạy](Guide-01-Cai-dat-va-chay)
 - [02 – Thao tác theo role](Guide-02-Thao-tac-theo-role)
 - [03 – Vận hành](Guide-03-Van-hanh)
+- [04 – App mobile cho Operator](Guide-04-App-mobile-Operator)
 
 **Kiến thức cần lưu ý**
 

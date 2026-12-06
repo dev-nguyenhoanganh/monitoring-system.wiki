@@ -21,9 +21,10 @@ So sánh với kinh nghiệm React: giống việc team frontend tự viết Ope
 | Path | Nội dung | Phase |
 |---|---|---|
 | `packages/contracts` | Type dùng chung (REST, WebSocket, sync) | 0 |
+| `packages/realtime` | WebSocket client TS thuần (reconnect, heartbeat, dedupe) dùng chung cho web và mobile | 3 |
 | `mock-server` | Mock REST + WebSocket + sync, có chaos mode | 0 |
 | `apps/web` | Web dashboard Vue 3 + Vite + Pinia + Element Plus + ECharts | 1, 2, 4 |
-| `apps/mobile` | App UniApp Android | 3 (chưa làm) |
+| `apps/mobile` | App UniApp cho Operator (H5 + Android): Job, quét mã, offline outbox, Andon | 3 |
 | `backend` | Spring Boot API + MQTT consumer + WebSocket | 5 (chưa làm) |
 | `simulator` | Giả lập thiết bị MQTT | 5 |
 | `docs/architecture/adr` | Architecture Decision Records | mọi phase |

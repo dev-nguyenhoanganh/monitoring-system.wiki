@@ -42,8 +42,34 @@ Batch có thể **thành công một phần**: 3 event SYNCED, 1 CONFLICT, 2 FAI
 
 Operator có thể bấm Start lúc có mạng (REST) rồi Pause lúc mất mạng (sync). Nếu thao tác online không đẩy bộ đếm lên, event offline tiếp theo sẽ bị coi là "thiếu sequence". Vì vậy client vừa online vừa offline nên gửi `sequence` trong body và header `X-Device-Id` khi gọi `POST /jobs/:id/<action>`; server gọi `advanceSyncStream` để cập nhật bộ đếm.
 
+## Phía app mobile: outbox (`apps/mobile/src/offline`)
+
+App mobile làm offline-first theo pattern **transactional outbox**: mọi thao tác Job, kể cả khi đang online, đều đi qua một đường duy nhất.
+
+```text
+Bấm thao tác ─► validate local (state machine dùng chung, 1 máy chỉ 1 Job RUNNING)
+             ─► 1 transaction: local_jobs + local_job_events + sync_queue (PENDING)
+             ─► UI đổi ngay ─► SyncEngine.syncNow() nếu có mạng
+SyncEngine ─► lấy đoạn đầu liên tục của mỗi stream (jobId) ─► SYNCING ─► POST /sync/events
+           ─► SYNCED │ CONFLICT (tải Job từ server) │ FAILED (retryable → backoff 2s…60s)
+```
+
+| Điểm | Cách làm | Vì sao |
+|---|---|---|
+| Một đường cho online và offline | Mọi thao tác ghi outbox trước | Không thể lệch thứ tự giữa thao tác online và offline |
+| Lưu trữ | App: SQLite (`plus.sqlite`, 5 bảng theo SRS). H5: một document JSON trong storage. Cùng interface `LocalStore`, chung một bộ test | H5 không có SQLite |
+| Cấp `sequence` | `max(bộ đếm, sequence lớn nhất trong outbox) + 1`, `enqueue` chạy tuần tự | Bấm hai lần liên tiếp không ra hai event cùng `sequence` |
+| Thứ tự trong stream | Chỉ gửi đoạn đầu liên tục chưa xong của mỗi Job; event đầu đang chờ backoff thì cả stream chờ | Server từ chối event thiếu `sequence` |
+| Lỗi tạm thời | Mất mạng, 5xx, 408, 429 → `FAILED` retryable, backoff có jitter; có mạng lại thì gửi ngay | Gửi lại an toàn nhờ idempotency theo `eventId` |
+| Lỗi dữ liệu / quyền | `FAILED` không retry, chặn các event sau của Job cho tới khi người dùng bấm "Thử lại lỗi" | Gửi lại tự động chỉ lặp lại cùng lỗi |
+| Tắt app giữa chừng | Mở lại: `SYNCING` → `PENDING` rồi gửi lại | Server trả `duplicate` nếu đã xử lý, không tạo thao tác trùng |
+| PDA dùng chung theo ca | Chỉ gửi event của Operator đang đăng nhập | Không gửi thao tác của người A bằng token của người B |
+| Dọn outbox | Giữ 100 event `SYNCED` mới nhất | Outbox không phình mãi |
+
+Màn **Đồng bộ** trên app cho Operator thấy số event chờ gửi, lỗi, xung đột và lý do. Thao tác trên bản demo: [Guide 04 – App mobile](Guide-04-App-mobile-Operator#làm-việc-khi-mất-mạng-offline-first).
+
 ## Liên hệ với web
 
 Web không có hàng đợi offline. Mỗi lần bấm nút là một ý định mới nên sinh `eventId` mới; retry là người dùng bấm lại. Idempotency theo `eventId` quan trọng nhất cho luồng mobile, nơi retry tự động là chuyện thường xuyên.
 
-Nguồn: [`packages/contracts/src/sync.ts`](https://github.com/dev-nguyenhoanganh/monitoring-system/blob/main/packages/contracts/src/sync.ts), `mock-server/src/domain/sync-service.ts`, SRS FR-08.
+Nguồn: [`packages/contracts/src/sync.ts`](https://github.com/dev-nguyenhoanganh/monitoring-system/blob/main/packages/contracts/src/sync.ts), `mock-server/src/domain/sync-service.ts`, [`apps/mobile/src/offline`](https://github.com/dev-nguyenhoanganh/monitoring-system/tree/main/apps/mobile/src/offline), SRS FR-08.

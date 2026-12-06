@@ -85,6 +85,25 @@ pnpm web                             # terminal 2
 | `VITE_MOCK_TARGET` | `http://localhost:4000` | Đích proxy `/api` và `/ws` của Vite dev server |
 | `VITE_WS_URL` | (trống) | URL WebSocket đầy đủ. Trống = `ws(s)://<host trang>/ws` qua proxy |
 
+## Bản demo trên GitHub Pages
+
+Link: https://dev-nguyenhoanganh.github.io/monitoring-system/
+
+Bản demo là build tĩnh của `apps/web` ở chế độ demo (`pnpm build:demo`). Mock backend (REST và realtime) chạy ngay trong tab trình duyệt, nên không cần `mock-server`. Chi tiết kỹ thuật ở mục "Bản demo tĩnh" trong [apps/web/README.md](https://github.com/dev-nguyenhoanganh/monitoring-system/blob/main/apps/web/README.md).
+
+| Điểm cần biết | Chi tiết |
+|---|---|
+| Dữ liệu | Giả lập, sinh lại mỗi lần tải trang; thao tác (Start Job, xác nhận Andon…) không được lưu |
+| Đăng nhập | Bấm tài khoản demo `admin` / `supervisor` / `operator` (mật khẩu `password`) |
+| Địa chỉ trang | Dùng hash, ví dụ `#/dashboard`, để reload không bị 404 trên host tĩnh |
+| Không có | Chaos mode; offline sync chỉ có trên bản demo mobile (giả lập mất mạng) |
+
+**Deploy:** workflow `.github/workflows/deploy-pages.yml` tự chạy khi có commit vào `main`. Muốn deploy lại bằng tay: GitHub → Actions → "Deploy demo to GitHub Pages" → Run workflow. Cài đặt cần có (một lần): Settings → Pages → Source = **GitHub Actions**. Nếu để "Deploy from a branch", trang chỉ hiện mã nguồn thay vì app.
+
+**Chạy thử bản demo ở máy:** `pnpm --filter web dev:demo`.
+
+**App mobile:** cùng workflow build thêm app Operator (`pnpm build:demo:mobile`, `VITE_BASE=/<repo>/mobile/`) và đặt vào thư mục `mobile/` của site: https://dev-nguyenhoanganh.github.io/monitoring-system/mobile/. Bản demo mobile có thêm công tắc **Giả lập mất mạng** (tab Tài khoản) để thử offline sync. Chạy thử ở máy: `pnpm mobile:demo`.
+
 ## Xử lý sự cố
 
 | Triệu chứng | Nguyên nhân thường gặp | Cách xử lý |
@@ -104,4 +123,4 @@ Khi báo lỗi, gửi kèm: lệnh đã chạy, ảnh màn hình, nội dung con
 
 ---
 
-> Nguồn: [`docs/guide/03-van-hanh.md`](https://github.com/dev-nguyenhoanganh/monitoring-system/blob/main/docs/guide/03-van-hanh.md) trong repo (bản tại commit `f3385db`). Khi tài liệu trong repo thay đổi, cập nhật lại trang này.
+> Nguồn: [`docs/guide/03-van-hanh.md`](https://github.com/dev-nguyenhoanganh/monitoring-system/blob/main/docs/guide/03-van-hanh.md) trong repo (bản tại commit `07fbbe2`). Khi tài liệu trong repo thay đổi, cập nhật lại trang này.

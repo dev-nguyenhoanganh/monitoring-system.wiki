@@ -20,6 +20,8 @@ Menu bên trái chỉ hiện mục mà role được vào. Gõ thẳng URL của
 
   ![Chỉ báo đang kết nối lại](images/03-connection-indicator.png)
 
+- **Nút tạm dừng nền động** (biểu tượng ⏸/▶ cạnh chỉ báo Realtime; trang đăng nhập có ở góc trên phải): bật/tắt animation của nền gradient. Lựa chọn được nhớ trên trình duyệt. Mặc định nền chạy trên máy tính và đứng yên trên điện thoại. Nếu hệ điều hành bật "giảm chuyển động" (reduced motion), nền luôn đứng yên và nút bị khóa.
+
 - **Menu tài khoản** (tên + role): đăng xuất.
 - Nút ☰ thu gọn sidebar. Màn hình hẹp (≤ 900px) tự thu gọn.
 
@@ -88,7 +90,7 @@ Cảnh báo Andon do máy sinh ra (máy dừng, mất tín hiệu, nhiệt độ
 ![Danh sách Andon và notification](images/06-andon-list.png)
 
 - **Badge đỏ** cạnh menu Andon là số cảnh báo đang mở; cập nhật realtime ở mọi trang.
-- **Cảnh báo mới** hiện notification ở góc phải dưới (tối đa 3 cái cùng lúc). Mức Nghiêm trọng giữ đến khi bạn đóng; mức khác tự tắt sau 6 giây. Bấm notification để mở trang Andon.
+- **Cảnh báo mới** hiện notification ở góc phải dưới (tối đa 3 cái cùng lúc; trên điện thoại chỉ 1 cái mới nhất để không che màn hình). Mức Nghiêm trọng giữ đến khi bạn đóng; mức khác tự tắt sau 6 giây. Bấm notification để mở trang Andon.
 - Mức độ hiển thị bằng biểu tượng + chữ + màu (không chỉ dựa vào màu): Nghiêm trọng (×), Cảnh báo (!), Thông tin (i).
 - Lọc theo trạng thái (Tất cả / Mới / Đã xác nhận / Đã xử lý) và mức độ. Cảnh báo mới xuất hiện đầu danh sách khi đang ở trang 1.
 
@@ -138,4 +140,4 @@ Chỉ xem, lọc theo trạng thái và máy. Khi operator thao tác, trạng th
 
 ---
 
-> Nguồn: [`docs/guide/02-thao-tac-theo-role.md`](https://github.com/dev-nguyenhoanganh/monitoring-system/blob/main/docs/guide/02-thao-tac-theo-role.md) trong repo (bản tại commit `f3385db`). Khi tài liệu trong repo thay đổi, cập nhật lại trang này.
+> Nguồn: [`docs/guide/02-thao-tac-theo-role.md`](https://github.com/dev-nguyenhoanganh/monitoring-system/blob/main/docs/guide/02-thao-tac-theo-role.md) trong repo (bản tại commit `07fbbe2`). Khi tài liệu trong repo thay đổi, cập nhật lại trang này.
